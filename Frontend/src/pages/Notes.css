@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+
+.notes-container {
+    display: flex;
+    margin: -2rem;
+    /* Counteract parent padding */
+    width: calc(100% + 4rem);
+    /* Fill width */
+    height: calc(100vh - 64px);
+    /* Full height below navbar */
+    background-color: #f0f9ff;
+    /* Light Blue Background */
+    overflow: hidden;
+    box-sizing: border-box;
+    padding-top: 0.5rem;
+    padding-left: 0.5rem;
+}
+
+.notes-sidebar {
+    width: 300px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    /* Seamless light blue */
+}
+
+.notes-header {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.notes-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-color);
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: var(--border-color);
+}
+
+.add-note-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-note-btn:active {
+    background-color: #1e3a8a;
+    /* Darker blue active state */
+    transform: scale(0.95);
+}
+
+.notes-search {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.notes-search input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.notes-search input:focus {
+    border-color: var(--primary-color);
+}
+
+.notes-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.note-item {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+
+
+.note-item.active {
+    background-color: #e0f2fe;
+    border-left: 4px solid var(--primary-color);
+}
+
+.note-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.note-item h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}
+
+.note-date {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+.note-preview {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 2rem;
+}
+
+.delete-note-btn {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.note-item:hover .delete-note-btn {
+    opacity: 1;
+}
+
+.delete-note-btn:hover {
+    color: var(--danger-color);
+}
+
+/* Editor Area */
+.note-editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #ffffff;
+    /* White Note Area */
+}
+
+.editor-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 2rem;
+}
+
+.note-title-input {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-color);
+    border: none;
+    outline: none;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    background: transparent;
+}
+
+.note-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.note-meta {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.save-note-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.save-note-btn:hover {
+    background-color: #059669;
+    /* Emerald Green on Hover */
+}
+
+.note-body-textarea {
+    flex: 1;
+    resize: none;
+    border: none;
+    outline: none;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #333;
+    /* Darker text for readability on "paper" */
+    background: transparent;
+    font-family: 'Kalam', 'Caveat', 'Comic Sans MS', 'Marker Felt', cursive;
+    /* Handwriting style */
+    background-image: linear-gradient(#f1f1f1 1px, transparent 1px);
+    background-size: 100% 2em;
+    line-height: 2em;
+    margin-top: 1rem;
+}
+
+.no-note-selected {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+}
+
+.empty-icon {
+    margin-bottom: 1rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+    .notes-container {
+        flex-direction: column;
+    }
+
+    .notes-sidebar {
+        width: 100%;
+        height: 40%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .note-editor {
+        height: 60%;
+    }
+}
+
+/* Dark Mode Overrides */
+body.dark-mode .notes-container {
+    background-color: #0f172a;
+}
+
+body.dark-mode .notes-sidebar {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .notes-header,
+body.dark-mode .notes-search,
+body.dark-mode .note-item {
+    border-color: #334155;
+}
+
+body.dark-mode .notes-header h2,
+body.dark-mode .note-item h3 {
+    color: #f8fafc;
+}
+
+
+
+body.dark-mode .note-item.active {
+    background-color: rgba(76, 201, 240, 0.15);
+}
+
+body.dark-mode .note-title-input {
+    color: white;
+}
+
+body.dark-mode .note-body-textarea {
+    color: white;
+    /* Requested White Text */
+    background-image: linear-gradient(#334155 1px, transparent 1px);
+    /* Lighter lines for dark mode */
+}
+
+body.dark-mode .notes-search input {
+    background-color: #0f172a;
+    color: white;
+    border-color: #334155;
+}
+
+body.dark-mode .note-editor {
+    background-color: #1e293b;
+    /* Dark background for editor in dark mode */
+}

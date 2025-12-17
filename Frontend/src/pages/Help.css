@@ -1,0 +1,123 @@
+/* Help Page Styles */
+.help-page {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.help-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.help-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.help-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.help-search-container {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+.help-search-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    background-color: var(--white);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.help-search-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(72, 149, 239, 0.1);
+}
+
+.faq-section {
+    margin-bottom: 4rem;
+}
+
+.faq-card {
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.faq-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.faq-card h3 {
+    margin: 0 0 0.5rem;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.faq-card p {
+    margin: 0;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.contact-section {
+    text-align: center;
+    background-color: var(--footer-bg);
+    padding: 3rem;
+    border-radius: 16px;
+    margin-top: 2rem;
+}
+
+.contact-section h2 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.contact-section p {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.contact-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .help-page {
+        padding: 1rem;
+    }
+
+    .help-header h1 {
+        font-size: 2rem;
+    }
+}

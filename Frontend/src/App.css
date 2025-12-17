@@ -1,0 +1,113 @@
+/* Main App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+.app-main {
+  margin-top: 64px;
+  /* margin-left handled by media queries below */
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+  transition: margin-left 0.2s;
+  background-color: transparent;
+  /* Or var(--background-color) if defined global, usually handled by body */
+}
+
+.app-main.no-navbar {
+  margin-top: 0;
+  margin-left: 0 !important;
+  padding: 0;
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+@media (min-width: 769px) {
+
+  /* Desktop: Default Closed (Mini) */
+  .app-main {
+    margin-left: 72px;
+  }
+
+  /* Desktop: Open (Full) */
+  .app-main.sidebar-open {
+    margin-left: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0 !important;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid var(--primary-color);
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  color: white;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast.success {
+  background-color: var(--success-color);
+}
+
+.toast.error {
+  background-color: var(--danger-color);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

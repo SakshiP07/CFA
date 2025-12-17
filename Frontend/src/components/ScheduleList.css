@@ -1,0 +1,23 @@
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.no-sessions {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .schedule-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+}

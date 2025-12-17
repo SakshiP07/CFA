@@ -1,0 +1,197 @@
+/* Ticket Modal Styles */
+.ticket-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.ticket-modal {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: slideUp 0.3s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.ticket-actions-header {
+    display: flex;
+    /* justify-content: flex-end; Removed to allow delete btn to sit on left */
+    align-items: center;
+    padding: 8px;
+    min-height: 40px;
+    /* Ensure height if empty */
+}
+
+/* ... existing delete-ticket-btn styles ... */
+.delete-ticket-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.delete-ticket-btn:hover {
+    background: #fee2e2;
+}
+
+.delete-ticket-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.close-modal {
+    margin-left: auto;
+    /* Push to far right */
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #64748b;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+}
+
+.ticket-header {
+    text-align: center;
+    border-bottom: 2px dashed #e2e8f0;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.ticket-header h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.5rem;
+}
+
+.ticket-id {
+    display: block;
+    font-family: monospace;
+    color: #64748b;
+    margin-top: 4px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.ticket-body h3 {
+    color: #2563eb;
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.ticket-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.ticket-detail label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.ticket-detail span {
+    color: #1e293b;
+    font-weight: 600;
+    text-align: right;
+}
+
+.ticket-divider {
+    border-top: 1px solid #e2e8f0;
+    margin: 16px 0;
+}
+
+.ticket-footer {
+    text-align: center;
+    margin-top: 24px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* Add styles for Confirm Modal too since we are here */
+.confirm-modal {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    width: 90%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.confirm-modal h3 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.confirm-modal p {
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.confirm-btn-yes {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.confirm-btn-no {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}

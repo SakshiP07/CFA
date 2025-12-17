@@ -1,0 +1,217 @@
+.notifications-page {
+    padding: 2rem 1rem;
+    position: relative;
+    /* Context for absolute back button */
+}
+
+.notifications-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.notifications-header-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    /* Space between Back button and Title */
+    margin-bottom: 1rem;
+    /* Reduced from 2rem to bring list closer */
+    padding-top: 0.5rem;
+    /* Adjustment */
+}
+
+.back-button {
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    /* Align with top padding */
+    margin: 0;
+    background: none;
+    border: none;
+    color: black;
+    /* Changed to black as requested */
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    text-decoration: none;
+    color: var(--primary-color);
+    /* Blue on hover/interaction */
+}
+
+.back-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.notifications-title {
+    margin: 5rem 0 0 0.5rem;
+    /* Increased top margin as requested */
+    /* Restore vertical position (3rem top margin) */
+    font-size: 1.75rem;
+    color: var(--primary-color);
+    /* Changed to blue */
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.notification-item {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--white);
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.notification-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.notification-item.unread {
+    background-color: var(--white);
+    /* Changed from #F8FAFC to white as requested */
+    box-shadow: var(--shadow-md);
+    /* Add shadow to distinguish slightly if needed, or stick to border */
+    border-left-color: var(--primary-color);
+}
+
+.notification-item.info .notification-icon {
+    color: var(--primary-color);
+}
+
+.notification-item.alert .notification-icon {
+    color: var(--warning-color);
+}
+
+.notification-item.success .notification-icon {
+    color: var(--success-color);
+}
+
+.notification-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.notification-time {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.notification-content p {
+    margin: 0;
+    color: var(--text-light);
+    line-height: 1.5;
+}
+
+.notification-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    align-self: center;
+}
+
+@media (max-width: 600px) {
+    .notification-item {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .notification-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .notification-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .notification-time {
+        margin-top: 0.25rem;
+    }
+
+    /* On mobile, keep button in flow or adjusted */
+    .back-button {
+        position: static;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Dark Mode Overrides */
+body.dark-mode .notifications-title {
+    color: var(--primary-color);
+}
+
+body.dark-mode .notification-item {
+    background-color: #1e293b;
+    /* Dark card background */
+    box-shadow: none;
+    border: 1px solid #334155;
+    border-left-width: 4px;
+}
+
+body.dark-mode .notification-item.unread {
+    background-color: #1e293b;
+    /* Ensure unread is also dark */
+    border-color: #334155;
+    border-left-color: var(--primary-color);
+}
+
+body.dark-mode .notification-header h3 {
+    color: white;
+}
+
+body.dark-mode .notification-content p,
+body.dark-mode .notification-time {
+    color: #cbd5e1;
+    /* Light text for readability */
+}
+
+body.dark-mode .notification-icon {
+    background-color: rgba(255, 255, 255, 0.1);
+}

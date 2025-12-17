@@ -1,0 +1,77 @@
+.announcement-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-left: 4px solid var(--primary-color);
+}
+
+.announcement-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.announcement-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+
+.announcement-banner.info .announcement-icon {
+  background-color: #FFC107;
+  /* Darker Yellow */
+}
+
+.announcement-banner.success .announcement-icon {
+  background-color: #10B981;
+  /* Emerald 500 (Green) for Success 'tick' */
+}
+
+.announcement-banner.warning .announcement-icon {
+  background-color: var(--warning-color);
+}
+
+.announcement-banner.error .announcement-icon {
+  background-color: var(--danger-color);
+}
+
+.announcement-content {
+  flex: 1;
+}
+
+.announcement-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.announcement-message {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .announcement-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .announcement-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}

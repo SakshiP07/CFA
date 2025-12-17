@@ -1,0 +1,68 @@
+.fullness-gauge {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.gauge-label {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.gauge-percentage {
+  font-weight: 700;
+}
+
+.gauge-percentage.success {
+  color: var(--success-color);
+}
+
+.gauge-percentage.warning {
+  color: #facc15;
+  /* Bright Yellow */
+}
+
+.gauge-percentage.danger {
+  color: var(--danger-color);
+}
+
+.gauge-track {
+  height: 4px;
+  /* Reduced height for "very less space" */
+  background-color: var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease-in-out;
+}
+
+.gauge-fill.success {
+  background-color: var(--success-color);
+}
+
+.gauge-fill.warning {
+  background-color: #facc15;
+  /* Bright Yellow */
+}
+
+.gauge-fill.danger {
+  background-color: var(--danger-color);
+}
+
+/* When 0% available (Full), make the track solid red */
+.fullness-gauge.is-full .gauge-track {
+  background-color: var(--danger-color);
+  /* Solid Red to look "filled" */
+}

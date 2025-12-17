@@ -1,0 +1,356 @@
+/* Top Navigation */
+.top-nav {
+  background-color: var(--white);
+  height: 64px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 1.5rem;
+}
+
+.top-nav-container {
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Left Section: Hamburger + Logo */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hamburger-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.hamburger-button:hover {
+  background-color: #f1f5f9;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  user-select: none;
+  gap: 0.1rem;
+}
+
+.logo-icon-c {
+  background-color: var(--primary-color);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-right: 0.25rem;
+}
+
+.logo-text,
+.logo-highlight {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo-text {
+  color: var(--text-color);
+}
+
+.logo-highlight {
+  color: var(--primary-color);
+}
+
+/* Center Section: Search Bar */
+.nav-center {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 2rem;
+}
+
+.search-form {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  /* Premium Search Bar Look */
+}
+
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: #fff;
+  height: 40px;
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.clear-search {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+}
+
+.search-button {
+  background-color: var(--footer-bg);
+  /* Using footer bg (slate 100/800) for button background */
+  border: 1px solid var(--border-color);
+  border-left: none;
+  border-radius: 0 40px 40px 0;
+  padding: 0 1.25rem;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: background-color 0.2s, color 0.2s;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-button:hover {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.voice-search-button {
+  background-color: var(--footer-bg);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.voice-search-button:hover {
+  background-color: #e2e8f0;
+}
+
+/* Right Section: Icons */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  position: relative;
+}
+
+.icon-button:hover {
+  background-color: #f1f5f9;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background-color: var(--danger-color);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  height: 16px;
+  width: 16px;
+  /* Circle */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--white);
+}
+
+.web-nav {
+  display: none;
+  /* Hidden as per request */
+}
+
+/* Account/Auth Buttons */
+.auth-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 0.35rem 0.75rem;
+  color: var(--primary-color);
+  background-color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-button:hover {
+  background-color: #f0f9ff;
+  border-color: #bee3f8;
+}
+
+.profile-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.profile-avatar-round {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.profile-avatar-round img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile Search Toggle */
+.mobile-search-button {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-center {
+    display: none;
+    /* Hide main search on mobile default */
+  }
+
+  .mobile-search-button {
+    display: flex;
+  }
+
+
+
+  .nav-center.mobile-search-active {
+    display: flex;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin: 0;
+  }
+
+  .voice-search-button {
+    display: none;
+    /* Save space on mobile */
+  }
+
+  /* Close mobile media query */
+}
+
+/* Dark Mode Overrides - Global */
+body.dark-mode .top-nav {
+  background-color: #0f172a !important;
+  border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .search-input {
+  background-color: #0f172a !important;
+  /* Match homepage background */
+  color: white !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .search-button {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: white !important;
+}
+
+body.dark-mode .voice-search-button {
+  background-color: transparent !important;
+  color: white !important;
+}
+
+body.dark-mode .voice-search-button:hover {
+  background-color: #334155 !important;
+  /* Match bell hover */
+  color: white !important;
+}
+
+body.dark-mode .icon-button {
+  color: white !important;
+}
+
+body.dark-mode .icon-button:hover {
+  background-color: #334155 !important;
+  /* Visible hover background */
+  color: white !important;
+  /* Ensure icon remains white */
+}
+
+body.dark-mode .hamburger-button {
+  color: white !important;
+}
+
+body.dark-mode .hamburger-button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}

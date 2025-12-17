@@ -1,0 +1,157 @@
+.venue-page {
+  min-height: calc(100vh - 64px);
+  background-color: var(--background-color);
+  padding: 2rem 1.5rem;
+}
+
+.venue-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.venue-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 2rem 0;
+}
+
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.venue-map-container {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.venue-map {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.map-floor {
+  padding: 1rem;
+  background-color: var(--background-color);
+  border-radius: var(--radius);
+}
+
+.map-floor h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.map-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.map-room {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  min-width: 120px;
+}
+
+.map-room.ballroom {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.map-room.conference {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.map-room.tech-hall {
+  background-color: #fce7f3;
+  color: #9f1239;
+}
+
+.venue-rooms-list {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.venue-rooms-list h2 {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-color);
+  font-size: 1.5rem;
+}
+
+.rooms-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.room-card {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+
+.room-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.room-header h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.room-capacity {
+  background-color: var(--background-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.room-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.room-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.detail-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .venue-layout {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,0 +1,170 @@
+.registration-page {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: #f8fafc;
+}
+
+.registration-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.registration-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 2rem;
+    border-top: 5px solid var(--primary-color);
+}
+
+.registration-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.registration-header h1 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.session-summary {
+    background-color: #f0f9ff;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e0f2fe;
+}
+
+.session-summary h2 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+}
+
+.session-summary p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input {
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.cancel-btn,
+.confirm-btn {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cancel-btn {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    color: var(--text-light);
+}
+
+.cancel-btn:hover {
+    background-color: #f1f5f9;
+    color: var(--text-color);
+}
+
+.confirm-btn {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background-color: #1e40af;
+    /* Explicit dark blue to prevent white on hover */
+}
+
+/* Dark Mode Support */
+body.dark-mode .registration-page {
+    background-color: #0f172a;
+}
+
+body.dark-mode .registration-card {
+    background-color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .registration-header h1,
+body.dark-mode .form-group label {
+    color: #f8fafc;
+}
+
+body.dark-mode .session-summary {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .session-summary h2 {
+    color: #60a5fa;
+}
+
+body.dark-mode .session-summary p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .form-group input {
+    background-color: #0f172a;
+    border-color: #475569;
+    color: white;
+}
+
+body.dark-mode .form-group input:focus {
+    border-color: #60a5fa;
+}
+
+body.dark-mode .cancel-btn {
+    background-color: transparent;
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+body.dark-mode .cancel-btn:hover {
+    background-color: #334155;
+    color: white;
+}

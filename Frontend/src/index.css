@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --transition: all 0.2s ease-in-out;
+  --footer-bg: #f1f5f9;
+  /* Slate 100 */
+  --input-bg: #ffffff;
+  --sidebar-hover: #f1f5f9;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+  --primary-color: #4CC9F0;
+  /* Lighter blue/cyan for dark mode */
+  --secondary-color: #4895EF;
+  --background-color: #0f172a;
+  /* Slate 900 */
+  --text-color: #f8fafc;
+  /* Slate 50 */
+  --text-light: #94a3b8;
+  /* Slate 400 */
+  --border-color: #334155;
+  /* Slate 700 */
+  --white: #1e293b;
+  /* Slate 800 - replacing white with dark slate */
+  --sidebar-bg: #1e293b;
+  --sidebar-hover: #334155;
+  --emerald-background: #0f172a;
+  /* Match body bg */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --emerald-secondary: #f0f9ff;
+  --footer-bg: #1e293b;
+  /* Slate 800 */
+  --input-bg: #0f172a;
+  /* Darker input background */
+}
+
+body.dark-mode .profile-sidebar,
+body.dark-mode .profile-header,
+body.dark-mode .profile-section,
+body.dark-mode .info-card {
+  /* Ensure transparent backgrounds stay transparent */
+  background: transparent;
+  box-shadow: none;
+}

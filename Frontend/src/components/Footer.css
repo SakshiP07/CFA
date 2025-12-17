@@ -1,0 +1,390 @@
+/* Main container */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+.content-wrapper {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.home-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background-color: var(--primary-color);
+  border-radius: var(--radius);
+}
+
+.announcements-section {
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+/* Marquee Styles */
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 2rem;
+  animation: marquee 20s linear infinite;
+  /* Adjust speed as needed */
+  width: max-content;
+  /* Ensure items don't shrink */
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  width: 500px;
+  /* Increased length/width as requested */
+  /* Add breath via padding or margin if needed, but width is the key for "length" */
+}
+
+/* Ensure inner banner has breath */
+.marquee-item .announcement-banner {
+  padding: 1.5rem;
+  /* Increased padding for breath */
+  height: 100%;
+  /* Ensure it fills the item height */
+  box-sizing: border-box;
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+    /* Needs enough content or specific width logic. */
+    /* Simple marquee: translate -100% of the content width if content > container, or use a duplicating technique for seamless.
+       For this simple request, 3 items might not be wider than screen.
+       If they are not wider, it won't scroll well.
+       To be safe: translateX(100%) to -100%? Or specific logic.
+       "marky" implies the basic old school scroll.
+       Let's use a standard keyframe from right to left.
+    */
+  }
+}
+
+/* Better marquee for variable width: */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+    /* Move by half the total width (which is one full set of items) */
+  }
+}
+
+/* This leaves gaps. A seamless marquee requires duplicating content. 
+   Since the user just asked "in marky", the straightforward <marquee> behavior is from one side to another.
+*/
+/* This leaves gaps. A seamless marquee requires duplicating content. 
+   Since the user just asked "in marky", the straightforward <marquee> behavior is from one side to another.
+*/
+.marquee-content {
+  display: flex;
+  gap: 4rem;
+  /* Increased distance as requested */
+  animation: marquee 30s linear infinite;
+  width: max-content;
+  padding-right: 2rem;
+  /* Ensure end gap */
+}
+
+.sessions-section {
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  width: 500px;
+  /* Increased length/width as requested */
+  white-space: normal;
+  /* Ensure text fits and wraps inside */
+}
+
+/* Welcome Section */
+.welcome-section {
+  margin-bottom: 2rem;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+/* Footer styles */
+.footer {
+  background-color: var(--footer-bg);
+  /* Use theme var */
+  color: var(--text-color);
+  padding: 4rem 1.5rem 2rem;
+  /* More breathing room */
+  margin-top: 4rem;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .footer-content {
+    grid-template-columns: 2fr 3fr;
+    /* Brand section wider, links section tighter */
+    gap: 4rem;
+  }
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+}
+
+.logo-highlight {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--primary-color);
+}
+
+.footer-tagline {
+  color: var(--text-light);
+  font-size: 1rem;
+  max-width: 300px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* Strict 3 columns for Company/Resources/Legal */
+  gap: 2rem;
+}
+
+.footer-column h4 {
+  color: var(--text-light);
+  /* Subtler header color */
+  font-size: 0.75rem;
+  /* Smaller */
+  text-transform: uppercase;
+  /* Professional look */
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.footer-column a {
+  display: block;
+  color: var(--text-color);
+  /* Stronger link color */
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.footer-column a:hover {
+  color: var(--primary-color);
+  opacity: 1;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  /* Span full width of grid */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border-color);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-links a {
+  color: var(--text-light);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  /* Remove colored bg for cleaner look */
+  border: 1px solid var(--border-color);
+  /* Subtle border */
+}
+
+.social-links a:hover {
+  color: var(--primary-color);
+  background-color: var(--white);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .footer-links {
+    grid-template-columns: 1fr;
+    /* Stack on very small screens */
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .social-links {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .announcements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s;
+}
+
+.view-all-btn:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+.view-all-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .home {
+    padding: 1rem 0;
+  }
+
+  .announcements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .announcements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
